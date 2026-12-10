@@ -67,13 +67,6 @@ export default async function NovoEmprestimoPage({
             balcão.
           </p>
         </div>
-
-        <Link
-          href="/ler-codigo"
-          className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
-        >
-          Ler código
-        </Link>
       </header>
 
       <NovoEmprestimoForm initialEquipamento={initialEquipamento} />
