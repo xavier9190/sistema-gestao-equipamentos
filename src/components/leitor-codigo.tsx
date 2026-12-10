@@ -10,6 +10,7 @@ import {
 interface LeitorCodigoProps {
   onEquipamentoEncontrado: (equipamento: EquipamentoBuscaRecord) => void;
   placeholder?: string;
+  autoStartOnMobile?: boolean;
 }
 
 const HTTPS_CAMERA_ERROR =
@@ -34,20 +35,27 @@ function mapCameraError(err: unknown): string {
 export function LeitorCodigo({
   onEquipamentoEncontrado,
   placeholder = "Bipe com o leitor USB ou digite (ex: PAT 000001, INT-0001)",
+  autoStartOnMobile = false,
 }: LeitorCodigoProps) {
   const scannerRegionId = useId().replace(/:/g, "");
   const inputRef = useRef<HTMLInputElement>(null);
   const scannerRef = useRef<Html5Qrcode | null>(null);
+  const startingRef = useRef(false);
+  const autoStartedRef = useRef(false);
+  const mountedRef = useRef(true);
 
   const [codigo, setCodigo] = useState("");
   const [buscando, setBuscando] = useState(false);
   const [cameraAtiva, setCameraAtiva] = useState(false);
+  const [iniciandoCamera, setIniciandoCamera] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
   const stopCamera = useCallback(async () => {
     const instance = scannerRef.current;
     scannerRef.current = null;
+    startingRef.current = false;
     setCameraAtiva(false);
+    setIniciandoCamera(false);
 
     if (instance) {
       try {
@@ -64,7 +72,10 @@ export function LeitorCodigo({
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
+      autoStartedRef.current = false;
       void stopCamera();
     };
   }, [stopCamera]);
@@ -113,10 +124,8 @@ export function LeitorCodigo({
     await consultarCodigo(codigo);
   }
 
-  async function handleToggleCamera() {
-    if (cameraAtiva) {
-      await stopCamera();
-      inputRef.current?.focus();
+  const startCamera = useCallback(async () => {
+    if (scannerRef.current || startingRef.current) {
       return;
     }
 
@@ -126,9 +135,24 @@ export function LeitorCodigo({
       return;
     }
 
+    startingRef.current = true;
+    setIniciandoCamera(true);
+    setCameraAtiva(true);
+
     try {
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+      if (!mountedRef.current) {
+        return;
+      }
+
       const { Html5Qrcode: Html5QrcodeCtor, Html5QrcodeSupportedFormats } =
         await import("html5-qrcode");
+      if (!mountedRef.current) {
+        return;
+      }
+
       const scanner = new Html5QrcodeCtor(scannerRegionId, {
         formatsToSupport: [
           Html5QrcodeSupportedFormats.QR_CODE,
@@ -148,7 +172,6 @@ export function LeitorCodigo({
         verbose: false,
       });
       scannerRef.current = scanner;
-      setCameraAtiva(true);
 
       await scanner.start(
         { facingMode: "environment" },
@@ -169,10 +192,48 @@ export function LeitorCodigo({
           // Ignore per-frame decode misses
         }
       );
+
+      if (!mountedRef.current) {
+        await stopCamera();
+      }
     } catch (err) {
       await stopCamera();
-      setErro(mapCameraError(err));
+      if (mountedRef.current) {
+        setErro(mapCameraError(err));
+      }
+    } finally {
+      startingRef.current = false;
+      if (mountedRef.current) {
+        setIniciandoCamera(false);
+      }
     }
+  }, [consultarCodigo, scannerRegionId, stopCamera]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const isMobileViewport = window.matchMedia("(max-width: 639px)").matches;
+
+    if (autoStartOnMobile && isMobileViewport) {
+      if (!autoStartedRef.current) {
+        autoStartedRef.current = true;
+        void startCamera();
+      }
+      return;
+    }
+
+    inputRef.current?.focus();
+  }, [autoStartOnMobile, startCamera]);
+
+  async function handleToggleCamera() {
+    if (cameraAtiva || iniciandoCamera) {
+      await stopCamera();
+      inputRef.current?.focus();
+      return;
+    }
+
+    await startCamera();
   }
 
   return (
@@ -181,7 +242,6 @@ export function LeitorCodigo({
         <input
           ref={inputRef}
           type="text"
-          autoFocus
           value={codigo}
           onChange={(e) => setCodigo(e.target.value)}
           placeholder={placeholder}
@@ -200,13 +260,18 @@ export function LeitorCodigo({
         <button
           type="button"
           onClick={() => void handleToggleCamera()}
-          className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
+          disabled={iniciandoCamera}
+          className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition disabled:opacity-60 ${
             cameraAtiva
               ? "border-red-300 bg-red-50 text-red-800 hover:bg-red-100"
               : "border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50"
           }`}
         >
-          {cameraAtiva ? "Parar câmera" : "Usar câmera"}
+          {iniciandoCamera
+            ? "Abrindo câmera..."
+            : cameraAtiva
+              ? "Parar câmera"
+              : "Usar câmera"}
         </button>
       </form>
 

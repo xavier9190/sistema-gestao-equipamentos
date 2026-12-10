@@ -31,7 +31,10 @@ export default function LerCodigoPage() {
       </header>
 
       <section className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <LeitorCodigo onEquipamentoEncontrado={setEquipamento} />
+        <LeitorCodigo
+          onEquipamentoEncontrado={setEquipamento}
+          autoStartOnMobile
+        />
       </section>
 
       {equipamento && (
