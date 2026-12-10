@@ -38,6 +38,7 @@ export interface PainelContadores {
   emprestados: number;
   emManutencao: number;
   extraviados: number;
+  ocorrenciasPendentes: number;
   emprestimosEmAberto: number;
   emprestimosNoPrazo: number;
   emprestimosAtrasados: number;
@@ -78,6 +79,7 @@ export interface PainelRepo {
     Partial<Record<EquipamentoStatus, number>>
   >;
   findEmprestimosAbertos: () => Promise<PainelEmprestimoAberto[]>;
+  countOcorrenciasPendentes: () => Promise<number>;
 }
 
 const MS_PER_DAY = 86_400_000;
@@ -105,10 +107,12 @@ export async function obterResumoPainel({
   now?: () => Date;
 }): Promise<PainelResumo> {
   const currentTime = now();
-  const [statusCounts, emprestimosAbertos] = await Promise.all([
-    repo.countEquipamentosByStatus(),
-    repo.findEmprestimosAbertos(),
-  ]);
+  const [statusCounts, emprestimosAbertos, ocorrenciasPendentes] =
+    await Promise.all([
+      repo.countEquipamentosByStatus(),
+      repo.findEmprestimosAbertos(),
+      repo.countOcorrenciasPendentes(),
+    ]);
 
   const disponiveis = statusCounts.DISPONIVEL ?? 0;
   const emprestados = statusCounts.EMPRESTADO ?? 0;
@@ -181,6 +185,7 @@ export async function obterResumoPainel({
       emprestados,
       emManutencao,
       extraviados,
+      ocorrenciasPendentes,
       emprestimosEmAberto,
       emprestimosNoPrazo,
       emprestimosAtrasados,

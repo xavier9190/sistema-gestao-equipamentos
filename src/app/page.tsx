@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 pt-8 pb-24">
+    <main className="mx-auto max-w-7xl px-4 pt-8 pb-24 sm:pb-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
@@ -41,36 +41,34 @@ export default function HomePage() {
 
       <PainelSituacao />
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 sm:bottom-6">
-        <div className="mx-auto flex max-w-6xl justify-end px-5 sm:px-4">
-          <Link
-            href="/ler-codigo"
-            aria-label="Ler código"
-            title="Ler código"
-            className="pointer-events-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-950/25 ring-2 ring-white/80 transition hover:scale-105 hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 active:scale-95 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-5 sm:py-3.5"
+      <div className="pointer-events-none fixed right-5 bottom-5 z-40 sm:sticky sm:right-auto sm:bottom-6 sm:mt-6 sm:flex sm:justify-end">
+        <Link
+          href="/ler-codigo"
+          aria-label="Ler código"
+          title="Ler código"
+          className="pointer-events-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-950/25 ring-2 ring-white/80 transition hover:scale-105 hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 active:scale-95 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-5 sm:py-3.5"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6 shrink-0"
+            aria-hidden="true"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-6 w-6 shrink-0"
-              aria-hidden="true"
-            >
-              <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-              <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-              <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-              <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-              <line x1="7" y1="12" x2="17" y2="12" />
-            </svg>
-            <span className="hidden text-sm font-semibold sm:inline">
-              Ler código
-            </span>
-          </Link>
-        </div>
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+          </svg>
+          <span className="hidden text-sm font-semibold sm:inline">
+            Ler código
+          </span>
+        </Link>
       </div>
     </main>
   );

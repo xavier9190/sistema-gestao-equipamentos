@@ -10,11 +10,13 @@ import {
 
 function createStaticPainelRepo(
   statusCounts: Partial<Record<EquipamentoStatus, number>>,
-  emprestimosAbertos: PainelEmprestimoAberto[]
+  emprestimosAbertos: PainelEmprestimoAberto[],
+  ocorrenciasPendentes = 0
 ): PainelRepo {
   return {
     countEquipamentosByStatus: async () => statusCounts,
     findEmprestimosAbertos: async () => emprestimosAbertos,
+    countOcorrenciasPendentes: async () => ocorrenciasPendentes,
   };
 }
 
@@ -81,6 +83,7 @@ describe("obterResumoPainel (clock mock)", () => {
       emprestados: 2,
       emManutencao: 1,
       extraviados: 0,
+      ocorrenciasPendentes: 0,
       emprestimosEmAberto: 1,
       emprestimosNoPrazo: 1,
       emprestimosAtrasados: 0,
@@ -286,6 +289,7 @@ describe("E2E domain flow: emprestimo -> painel -> atraso -> devolucao -> painel
       },
       findEmprestimosAbertos: async () =>
         emprestimos.filter((e) => e.encerradoEm === null),
+      countOcorrenciasPendentes: async () => 0,
     };
 
     // 1. Register loan

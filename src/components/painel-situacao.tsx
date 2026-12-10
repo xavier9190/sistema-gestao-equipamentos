@@ -131,7 +131,7 @@ export function PainelSituacao() {
 
       {resumo && (
         <>
-          <section className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-6">
+          <section className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-7">
             <Link
               href="/equipamentos"
               className="rounded-xl border border-neutral-200 bg-white p-3 shadow-xs transition hover:border-neutral-300 sm:p-4"
@@ -192,10 +192,22 @@ export function PainelSituacao() {
               </p>
             </Link>
 
+            <Link
+              href="/ocorrencias"
+              className="rounded-xl border border-orange-200 bg-orange-50/60 p-3 shadow-xs transition hover:border-orange-300 sm:p-4"
+            >
+              <p className="text-[11px] font-medium text-orange-800 sm:text-xs">
+                Ocorrências
+              </p>
+              <p className="mt-1 text-xl font-bold text-orange-900 sm:text-2xl">
+                {resumo.contadores.ocorrenciasPendentes}
+              </p>
+            </Link>
+
             <button
               type="button"
               onClick={() => setFiltro("ATRASADOS")}
-              className="rounded-xl border border-red-300 bg-red-50 p-3 text-left shadow-xs transition hover:border-red-400 sm:p-4"
+              className="col-span-2 rounded-xl border border-red-300 bg-red-50 p-3 text-left shadow-xs transition hover:border-red-400 sm:p-4 md:col-span-3 lg:col-span-1"
             >
               <p className="text-[11px] font-medium text-red-800 sm:text-xs">
                 Empréstimos atrasados

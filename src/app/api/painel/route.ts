@@ -58,6 +58,10 @@ export async function GET() {
               },
             },
           }),
+        countOcorrenciasPendentes: () =>
+          prisma.ocorrencia.count({
+            where: { reposicaoConcluidaEm: null },
+          }),
       },
     });
 
