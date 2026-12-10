@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LogoutButton } from "@/components/logout-button";
 import { formatarCodigoEquipamento } from "@/lib/codigo-interno";
 import {
   buildEquipamentoWhere,
@@ -70,9 +69,6 @@ export default async function EquipamentosPage({
           >
             Novo item +
           </Link>
-          <div className="[&>button]:mt-0">
-            <LogoutButton />
-          </div>
         </div>
       </header>
 
