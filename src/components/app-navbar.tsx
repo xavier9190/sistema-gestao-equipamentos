@@ -5,10 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { href: "/", label: "Painel" },
-  { href: "/emprestimos/novo", label: "Novo empréstimo" },
-  { href: "/devolucoes", label: "Devolução" },
-  { href: "/ler-codigo", label: "Ler código" },
   { href: "/equipamentos", label: "Equipamentos" },
   { href: "/responsaveis", label: "Responsáveis" },
   { href: "/ocorrencias", label: "Ocorrências" },
@@ -50,8 +46,12 @@ export function AppNavbar() {
         <div className="flex items-center gap-4">
           <Link
             href="/"
+            title="Ir para o Painel"
+            aria-current={isActive("/") ? "page" : undefined}
             onClick={() => setMenuAberto(false)}
-            className="text-sm font-bold tracking-tight text-neutral-900"
+            className={`text-sm font-bold tracking-tight transition hover:text-emerald-700 ${
+              isActive("/") ? "text-emerald-800" : "text-neutral-900"
+            }`}
           >
             Gestão de Equipamentos
           </Link>
