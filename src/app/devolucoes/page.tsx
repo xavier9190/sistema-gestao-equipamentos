@@ -12,6 +12,9 @@ export default async function DevolucoesPage({
   const emprestimoId = Array.isArray(params.emprestimoId)
     ? params.emprestimoId[0]
     : params.emprestimoId;
+  const equipamentoId = Array.isArray(params.equipamentoId)
+    ? params.equipamentoId[0]
+    : params.equipamentoId;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
@@ -31,7 +34,10 @@ export default async function DevolucoesPage({
         </p>
       </header>
 
-      <DevolucaoFlow initialEmprestimoId={emprestimoId} />
+      <DevolucaoFlow
+        initialEmprestimoId={emprestimoId}
+        initialEquipamentoId={equipamentoId}
+      />
     </main>
   );
 }

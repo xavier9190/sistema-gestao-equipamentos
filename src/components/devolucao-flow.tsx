@@ -76,8 +76,10 @@ function labelCondicao(condicao: CondicaoDevolucao): string {
 
 export function DevolucaoFlow({
   initialEmprestimoId,
+  initialEquipamentoId,
 }: {
   initialEmprestimoId?: string;
+  initialEquipamentoId?: string;
 }) {
   const [query, setQuery] = useState("");
   const [emprestimos, setEmprestimos] = useState<EmprestimoAbertoRecord[]>([]);
@@ -161,13 +163,18 @@ export function DevolucaoFlow({
           (await fetchEmprestimosAbertos({ emprestimoId: initialEmprestimoId }))[0];
         if (match) {
           setSelectedEmprestimo(match);
-          inicializarSelecao(match);
+          inicializarSelecao(match, initialEquipamentoId);
         } else {
           setInfoMsg("O empréstimo informado já foi encerrado ou não existe.");
         }
       }
     })();
-  }, [fetchEmprestimosAbertos, initialEmprestimoId, inicializarSelecao]);
+  }, [
+    fetchEmprestimosAbertos,
+    initialEmprestimoId,
+    initialEquipamentoId,
+    inicializarSelecao,
+  ]);
 
   const handleBuscar = async (e: React.FormEvent) => {
     e.preventDefault();

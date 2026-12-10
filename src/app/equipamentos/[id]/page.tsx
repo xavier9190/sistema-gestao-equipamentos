@@ -106,6 +106,24 @@ export default async function FichaEquipamentoPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!emprestimoAtivo &&
+            equipamento.status === "DISPONIVEL" &&
+            equipamento.emprestavel && (
+              <Link
+                href={`/emprestimos/novo?equipamentoId=${equipamento.id}`}
+                className="rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              >
+                Emprestar
+              </Link>
+            )}
+          {emprestimoAtivo && (
+            <Link
+              href={`/devolucoes?emprestimoId=${emprestimoAtivo.id}&equipamentoId=${equipamento.id}`}
+              className="rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            >
+              Registrar devolução
+            </Link>
+          )}
           {equipamento.codigoInterno && (
             <Link
               href={`/equipamentos/${equipamento.id}/etiqueta`}
