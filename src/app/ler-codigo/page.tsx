@@ -13,30 +13,21 @@ export default function LerCodigoPage() {
   );
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 p-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="text-xs font-medium text-neutral-500 hover:text-neutral-800"
-          >
-            ← Início
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
-            Ler código
-          </h1>
-          <p className="text-sm text-neutral-600">
-            Identifique um equipamento usando leitor USB, câmera ou digitação
-            manual.
-          </p>
-        </div>
-
+    <main className="mx-auto max-w-7xl space-y-6 px-4 py-8">
+      <header>
         <Link
-          href="/equipamentos"
-          className="rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
+          href="/"
+          className="text-xs font-medium text-neutral-500 hover:text-neutral-800"
         >
-          Equipamentos
+          ← Início
         </Link>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
+          Ler código
+        </h1>
+        <p className="mt-1 text-sm text-neutral-600">
+          Identifique um equipamento usando leitor USB, câmera ou digitação
+          manual.
+        </p>
       </header>
 
       <section className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">

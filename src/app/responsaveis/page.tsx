@@ -10,7 +10,7 @@ export default async function ResponsaveisPage() {
   });
 
   return (
-    <main className="mx-auto max-w-6xl p-6">
+    <main className="mx-auto max-w-7xl px-4 py-8">
       <header className="mb-6">
         <Link
           href="/"
