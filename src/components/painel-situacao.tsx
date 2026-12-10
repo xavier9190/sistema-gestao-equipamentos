@@ -63,6 +63,7 @@ interface OcorrenciaPainelDTO {
 }
 
 const AUTO_REFRESH_MS = 30_000;
+const LIMITE_ITENS_PAINEL = 10;
 
 const EQUIPAMENTO_ABA_CONFIG: Record<
   "TODOS_EQUIPAMENTOS" | "DISPONIVEL" | "EM_MANUTENCAO" | "EXTRAVIADO",
@@ -137,6 +138,7 @@ export function PainelSituacao() {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainel>("EMPRESTADO");
   const [filtroPendencia, setFiltroPendencia] =
     useState<FiltroPendencia>("TODOS");
+  const [mostrarTodasPendencias, setMostrarTodasPendencias] = useState(false);
 
   const [equipamentos, setEquipamentos] = useState<EquipamentoPainelDTO[]>([]);
   const [loadingEquipamentos, setLoadingEquipamentos] = useState(false);
@@ -297,6 +299,7 @@ export function PainelSituacao() {
 
   function handleSelecionarAba(novaAba: AbaPainel) {
     setAbaAtiva(novaAba);
+    setMostrarTodasPendencias(false);
     if (novaAba === "EMPRESTADO") {
       setFiltroPendencia("TODOS");
     } else if (novaAba === "ATRASADOS") {
@@ -367,6 +370,31 @@ export function PainelSituacao() {
         : ocorrencias,
     [ocorrencias, somenteReposicao]
   );
+
+  const pendenciasVisiveis = useMemo(
+    () =>
+      mostrarTodasPendencias
+        ? pendenciasFiltradas
+        : pendenciasFiltradas.slice(0, LIMITE_ITENS_PAINEL),
+    [pendenciasFiltradas, mostrarTodasPendencias]
+  );
+
+  const equipamentosVisiveis = useMemo(
+    () => equipamentosFiltrados.slice(0, LIMITE_ITENS_PAINEL),
+    [equipamentosFiltrados]
+  );
+
+  const ocorrenciasVisiveis = useMemo(
+    () => ocorrenciasFiltradas.slice(0, LIMITE_ITENS_PAINEL),
+    [ocorrenciasFiltradas]
+  );
+
+  const totalOcorrencias = !somenteReposicao
+    ? Math.max(
+        ocorrenciasFiltradas.length,
+        resumo?.contadores.ocorrenciasPendentes ?? 0
+      )
+    : ocorrenciasFiltradas.length;
 
   if (loading && !resumo) {
     return (
@@ -564,7 +592,10 @@ export function PainelSituacao() {
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setFiltroPendencia("TODOS")}
+                      onClick={() => {
+                        setFiltroPendencia("TODOS");
+                        setMostrarTodasPendencias(false);
+                      }}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         filtroPendencia === "TODOS"
                           ? "bg-neutral-900 text-white"
@@ -575,7 +606,10 @@ export function PainelSituacao() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setFiltroPendencia("ATRASADOS")}
+                      onClick={() => {
+                        setFiltroPendencia("ATRASADOS");
+                        setMostrarTodasPendencias(false);
+                      }}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         filtroPendencia === "ATRASADOS"
                           ? "bg-red-700 text-white"
@@ -586,7 +620,10 @@ export function PainelSituacao() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setFiltroPendencia("EM_ABERTO")}
+                      onClick={() => {
+                        setFiltroPendencia("EM_ABERTO");
+                        setMostrarTodasPendencias(false);
+                      }}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         filtroPendencia === "EM_ABERTO"
                           ? "bg-blue-700 text-white"
@@ -607,7 +644,7 @@ export function PainelSituacao() {
                 </p>
               ) : (
                 <ul className="mt-4 space-y-3">
-                  {pendenciasFiltradas.map((pend) => (
+                  {pendenciasVisiveis.map((pend) => (
                     <li
                       key={pend.id}
                       className={`rounded-lg border p-4 ${
@@ -678,6 +715,27 @@ export function PainelSituacao() {
                   ))}
                 </ul>
               )}
+
+              {pendenciasFiltradas.length > LIMITE_ITENS_PAINEL && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs text-neutral-600">
+                  <span>
+                    {mostrarTodasPendencias
+                      ? `Mostrando todos os ${pendenciasFiltradas.length} empréstimos`
+                      : `Mostrando ${pendenciasVisiveis.length} de ${pendenciasFiltradas.length} empréstimos`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMostrarTodasPendencias((atual) => !atual)
+                    }
+                    className="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 transition hover:bg-neutral-100"
+                  >
+                    {mostrarTodasPendencias
+                      ? "Mostrar menos"
+                      : `Mostrar todos (${pendenciasFiltradas.length})`}
+                  </button>
+                </div>
+              )}
             </section>
           )}
 
@@ -734,7 +792,7 @@ export function PainelSituacao() {
                 </p>
               ) : (
                 <ul className="mt-4 divide-y divide-neutral-200 rounded-lg border border-neutral-200">
-                  {equipamentosFiltrados.map((item) => {
+                  {equipamentosVisiveis.map((item) => {
                     const codigo = formatarCodigoEquipamento(item);
                     const badge = STATUS_EQUIPAMENTO_UI[item.status];
                     const principalCode = item.equipamentoPrincipal
@@ -811,6 +869,22 @@ export function PainelSituacao() {
                   })}
                 </ul>
               )}
+
+              {!loadingEquipamentos &&
+                equipamentosFiltrados.length > LIMITE_ITENS_PAINEL && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs text-neutral-600">
+                    <span>
+                      Mostrando {equipamentosVisiveis.length} de{" "}
+                      {equipamentosFiltrados.length} equipamentos
+                    </span>
+                    <Link
+                      href={EQUIPAMENTO_ABA_CONFIG[abaAtiva].paginaHref}
+                      className="rounded-lg border border-emerald-700 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                    >
+                      Ver todos na página completa →
+                    </Link>
+                  </div>
+                )}
             </section>
           )}
 
@@ -879,7 +953,7 @@ export function PainelSituacao() {
                 </p>
               ) : (
                 <ul className="mt-4 space-y-3">
-                  {ocorrenciasFiltradas.map((oc) => {
+                  {ocorrenciasVisiveis.map((oc) => {
                     const codigo =
                       oc.equipamento.codigoPatrimonio ??
                       oc.equipamento.codigoInterno ??
@@ -936,6 +1010,22 @@ export function PainelSituacao() {
                   })}
                 </ul>
               )}
+
+              {!loadingOcorrencias &&
+                totalOcorrencias > LIMITE_ITENS_PAINEL && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs text-neutral-600">
+                    <span>
+                      Mostrando {ocorrenciasVisiveis.length} de{" "}
+                      {totalOcorrencias} ocorrências
+                    </span>
+                    <Link
+                      href="/ocorrencias"
+                      className="rounded-lg border border-emerald-700 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                    >
+                      Ver todas na página completa →
+                    </Link>
+                  </div>
+                )}
             </section>
           )}
         </>
