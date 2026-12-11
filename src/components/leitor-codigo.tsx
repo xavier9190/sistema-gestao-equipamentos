@@ -42,7 +42,13 @@ export function LeitorCodigo({
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const startingRef = useRef(false);
   const autoStartedRef = useRef(false);
+  const didInitialFocusRef = useRef(false);
   const mountedRef = useRef(true);
+  const onEquipamentoEncontradoRef = useRef(onEquipamentoEncontrado);
+
+  useEffect(() => {
+    onEquipamentoEncontradoRef.current = onEquipamentoEncontrado;
+  }, [onEquipamentoEncontrado]);
 
   const [codigo, setCodigo] = useState("");
   const [buscando, setBuscando] = useState(false);
@@ -76,6 +82,7 @@ export function LeitorCodigo({
     return () => {
       mountedRef.current = false;
       autoStartedRef.current = false;
+      didInitialFocusRef.current = false;
       void stopCamera();
     };
   }, [stopCamera]);
@@ -107,7 +114,7 @@ export function LeitorCodigo({
           return;
         }
 
-        onEquipamentoEncontrado(data.equipamento);
+        onEquipamentoEncontradoRef.current(data.equipamento);
         setCodigo("");
       } catch {
         setErro("Erro de conexão ao consultar o código.");
@@ -116,7 +123,7 @@ export function LeitorCodigo({
         inputRef.current?.focus();
       }
     },
-    [onEquipamentoEncontrado]
+    []
   );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -223,7 +230,10 @@ export function LeitorCodigo({
       return;
     }
 
-    inputRef.current?.focus();
+    if (!didInitialFocusRef.current) {
+      didInitialFocusRef.current = true;
+      inputRef.current?.focus();
+    }
   }, [autoStartOnMobile, startCamera]);
 
   async function handleToggleCamera() {
