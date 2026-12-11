@@ -62,7 +62,6 @@ interface OcorrenciaPainelDTO {
   } | null;
 }
 
-const AUTO_REFRESH_MS = 30_000;
 const LIMITE_ITENS_PAINEL = 10;
 
 const EQUIPAMENTO_ABA_CONFIG: Record<
@@ -132,7 +131,6 @@ function formatDateTime(iso: string | null): string {
 export function PainelSituacao() {
   const [resumo, setResumo] = useState<PainelResumo | null>(null);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [abaAtiva, setAbaAtiva] = useState<AbaPainel>("EMPRESTADO");
@@ -154,7 +152,6 @@ export function PainelSituacao() {
   >(null);
 
   const carregarPainel = useCallback(async (signal?: AbortSignal) => {
-    setRefreshing(true);
     setErrorMsg(null);
     let aborted = false;
     try {
@@ -186,7 +183,6 @@ export function PainelSituacao() {
     } finally {
       if (!aborted) {
         setLoading(false);
-        setRefreshing(false);
       }
     }
   }, []);
@@ -260,19 +256,10 @@ export function PainelSituacao() {
   }, []);
 
   useEffect(() => {
-    let activeController = new AbortController();
-    void carregarPainel(activeController.signal);
+    const controller = new AbortController();
+    void carregarPainel(controller.signal);
 
-    const timer = setInterval(() => {
-      activeController.abort();
-      activeController = new AbortController();
-      void carregarPainel(activeController.signal);
-    }, AUTO_REFRESH_MS);
-
-    return () => {
-      activeController.abort();
-      clearInterval(timer);
-    };
+    return () => controller.abort();
   }, [carregarPainel]);
 
   useEffect(() => {
@@ -287,15 +274,6 @@ export function PainelSituacao() {
 
     return () => controller.abort();
   }, [abaAtiva, carregarEquipamentos, carregarOcorrencias]);
-
-  async function handleAtualizarTudo() {
-    await carregarPainel();
-    if (isAbaEquipamento(abaAtiva)) {
-      await carregarEquipamentos(EQUIPAMENTO_ABA_CONFIG[abaAtiva].apiStatus);
-    } else if (abaAtiva === "OCORRENCIAS") {
-      await carregarOcorrencias();
-    }
-  }
 
   function handleSelecionarAba(novaAba: AbaPainel) {
     setAbaAtiva(novaAba);
@@ -406,24 +384,6 @@ export function PainelSituacao() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 shadow-xs">
-        <p className="text-xs text-neutral-600">
-          Última atualização:{" "}
-          <span className="font-medium text-neutral-900">
-            {resumo ? formatDateTime(resumo.atualizadoEm) : "—"}
-          </span>{" "}
-          (atualização automática a cada 30s)
-        </p>
-        <button
-          type="button"
-          disabled={refreshing}
-          onClick={() => void handleAtualizarTudo()}
-          className="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 transition hover:bg-neutral-50 disabled:opacity-60"
-        >
-          {refreshing ? "Atualizando..." : "Atualizar agora"}
-        </button>
-      </div>
-
       {errorMsg && (
         <div
           role="alert"

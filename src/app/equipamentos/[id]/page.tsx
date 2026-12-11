@@ -83,7 +83,7 @@ export default async function FichaEquipamentoPage({
     : null;
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-6">
+    <main className="mx-auto max-w-4xl space-y-6 px-4 pt-4 pb-6 md:p-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Link

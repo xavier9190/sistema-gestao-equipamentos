@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen bg-neutral-50 text-neutral-900 antialiased">
+      <body className="min-h-screen bg-neutral-50 pb-16 text-neutral-900 antialiased md:pb-0 print:pb-0">
         <AppNavbar />
         {children}
       </body>
