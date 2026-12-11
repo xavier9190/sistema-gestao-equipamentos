@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExcluirEquipamentoButton } from "@/components/excluir-equipamento-button";
 import { HistoricoTimeline } from "@/components/historico-timeline";
 import { OcorrenciasEquipamento } from "@/components/ocorrencias-equipamento";
 import { formatarCodigoEquipamento } from "@/lib/codigo-interno";
@@ -132,6 +133,10 @@ export default async function FichaEquipamentoPage({
               Imprimir etiqueta
             </Link>
           )}
+          <ExcluirEquipamentoButton
+            equipamentoId={equipamento.id}
+            equipamentoNome={equipamento.nome}
+          />
         </div>
       </header>
 

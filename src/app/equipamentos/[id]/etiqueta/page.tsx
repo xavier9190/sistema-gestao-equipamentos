@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
-import { gerarQrCodeSvg } from "@/lib/etiqueta-qr";
+import { gerarCodigoBarrasSvg } from "@/lib/etiqueta-qr";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export default async function EtiquetaEquipamentoPage({
     notFound();
   }
 
-  const qrSvg = await gerarQrCodeSvg(codigo);
+  const barcodeSvg = gerarCodigoBarrasSvg(codigo);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center p-6">
@@ -50,8 +50,8 @@ export default async function EtiquetaEquipamentoPage({
 
         <div
           className="my-4 flex items-center justify-center"
-          aria-label={`QR Code do equipamento ${codigo}`}
-          dangerouslySetInnerHTML={{ __html: qrSvg }}
+          aria-label={`Código de barras do equipamento ${codigo}`}
+          dangerouslySetInnerHTML={{ __html: barcodeSvg }}
         />
 
         <p className="font-mono text-2xl font-bold tracking-wider text-neutral-900">
