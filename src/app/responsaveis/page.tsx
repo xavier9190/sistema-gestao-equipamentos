@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ResponsaveisManager } from "@/components/responsaveis-manager";
 import { listarResponsaveisComPendencias } from "@/lib/responsavel-prisma";
 
@@ -10,15 +9,9 @@ export default async function ResponsaveisPage() {
   });
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
-      <header className="mb-6">
-        <Link
-          href="/"
-          className="text-xs font-medium text-neutral-500 hover:text-neutral-800"
-        >
-          ← Início
-        </Link>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
+    <main className="mx-auto max-w-7xl px-4 pt-4 pb-8 md:py-8">
+      <header className="mb-6 hidden md:block">
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
           Responsáveis
         </h1>
         <p className="text-sm text-neutral-600">

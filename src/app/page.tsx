@@ -5,9 +5,9 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 pt-8 pb-24 sm:pb-8">
+    <main className="mx-auto max-w-7xl px-4 pt-4 pb-24 md:pt-8 md:pb-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
             Painel de situação
           </h1>
@@ -41,7 +41,7 @@ export default function HomePage() {
 
       <PainelSituacao />
 
-      <div className="pointer-events-none fixed right-5 bottom-5 z-40 sm:sticky sm:right-auto sm:bottom-6 sm:mt-6 sm:flex sm:justify-end">
+      <div className="pointer-events-none fixed right-5 bottom-20 z-40 md:sticky md:right-auto md:bottom-6 md:mt-6 md:flex md:justify-end">
         <Link
           href="/ler-codigo"
           aria-label="Ler código"

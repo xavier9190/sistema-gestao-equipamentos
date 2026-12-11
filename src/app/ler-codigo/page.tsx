@@ -13,7 +13,7 @@ export default function LerCodigoPage() {
   );
 
   return (
-    <main className="mx-auto max-w-7xl space-y-6 px-4 py-8">
+    <main className="mx-auto max-w-7xl space-y-6 px-4 pt-4 pb-8 md:py-8">
       <header>
         <Link
           href="/"
@@ -21,10 +21,10 @@ export default function LerCodigoPage() {
         >
           ← Início
         </Link>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
+        <h1 className="mt-1 hidden text-2xl font-bold tracking-tight text-neutral-900 md:block">
           Ler código
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 hidden text-sm text-neutral-600 md:block">
           Identifique um equipamento usando leitor USB, câmera ou digitação
           manual.
         </p>

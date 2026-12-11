@@ -129,9 +129,9 @@ export default function NovoEquipamentoPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="mx-auto max-w-2xl px-4 pt-4 pb-6 md:p-6">
       <header className="mb-6 flex items-center justify-between">
-        <div>
+        <div className="hidden md:block">
           <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
             Novo item
           </h1>

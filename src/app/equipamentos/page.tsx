@@ -42,16 +42,10 @@ export default async function EquipamentosPage({
   ]);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
+    <main className="mx-auto max-w-7xl px-4 pt-4 pb-8 md:py-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="text-xs font-medium text-neutral-500 hover:text-neutral-800"
-          >
-            ← Início
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
+        <div className="hidden md:block">
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
             Equipamentos
           </h1>
           <p className="text-sm text-neutral-600">

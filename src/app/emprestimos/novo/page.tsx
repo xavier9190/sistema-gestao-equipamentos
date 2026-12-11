@@ -50,7 +50,7 @@ export default async function NovoEmprestimoPage({
   }
 
   return (
-    <main className="mx-auto max-w-7xl space-y-6 px-4 py-8">
+    <main className="mx-auto max-w-7xl space-y-6 px-4 pt-4 pb-8 md:py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Link
@@ -59,10 +59,10 @@ export default async function NovoEmprestimoPage({
           >
             ← Início
           </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-neutral-900">
+          <h1 className="mt-1 hidden text-2xl font-bold tracking-tight text-neutral-900 md:block">
             Novo empréstimo
           </h1>
-          <p className="text-sm text-neutral-600">
+          <p className="hidden text-sm text-neutral-600 md:block">
             Registre a retirada de equipamentos e acessórios vinculados no
             balcão.
           </p>
